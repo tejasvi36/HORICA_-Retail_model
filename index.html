@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wholesale Customer Predictor</title>
+
+    <style>
+        /* ===== GLOBAL BACKGROUND ===== */
+        body {
+            font-family: "Inter", "Segoe UI", Arial, sans-serif;
+            background:
+                radial-gradient(circle at top left, #2b2545 0%, transparent 40%),
+                radial-gradient(circle at bottom right, #1f2933 0%, transparent 45%),
+                linear-gradient(135deg, #0e0f1a, #141625);
+            min-height: 100vh;
+            margin: 0;
+            color: #e6e6f0;
+        }
+
+        /* ===== PROJECTED BACKGROUND TEXT ===== */
+        .bg-text {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 46px;
+            letter-spacing: 16px;
+            color: rgba(180, 170, 255, 0.06);
+            transform: rotate(-20deg);
+            user-select: none;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ===== MAIN CARD ===== */
+        .container {
+            width: 480px;
+            margin: 60px auto;
+            padding: 32px;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01));
+            backdrop-filter: blur(14px);
+            border-radius: 22px;
+            border: 1px solid rgba(255,255,255,0.12);
+            box-shadow:
+                0 40px 80px rgba(0,0,0,0.7),
+                inset 0 1px 0 rgba(255,255,255,0.06);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ===== HEADER ===== */
+        .badge {
+            display: inline-block;
+            background: rgba(170,160,255,0.12);
+            color: #c7c3ff;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+        }
+
+        h2 {
+            text-align: center;
+            margin: 16px 0 6px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 13px;
+            color: #b6b4d8;
+            margin-bottom: 28px;
+        }
+
+        /* ===== FORM ===== */
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #d6d4ff;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px 14px;
+            margin-top: 6px;
+            margin-bottom: 18px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(10,10,20,0.7);
+            color: #f1f1fa;
+            font-size: 14px;
+        }
+
+        input::placeholder {
+            color: #9c9ac2;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #a89cff;
+            box-shadow: 0 0 0 3px rgba(168,156,255,0.25);
+        }
+
+        /* ===== BUTTON ===== */
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            background:
+                linear-gradient(135deg, #a89cff, #6f6ad8);
+            color: #ffffff;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            letter-spacing: 0.3px;
+        }
+
+        button:hover {
+            box-shadow: 0 14px 35px rgba(168,156,255,0.45);
+            transform: translateY(-1px);
+        }
+
+        /* ===== RESULT CARD ===== */
+        .result {
+            margin-top: 30px;
+            padding: 22px;
+            background:
+                linear-gradient(135deg, rgba(168,156,255,0.12), rgba(255,255,255,0.02));
+            border-radius: 18px;
+            border-left: 5px solid #a89cff;
+        }
+
+        .result h3 {
+            margin-top: 0;
+            font-weight: 600;
+        }
+
+        .confidence {
+            margin-top: 10px;
+            font-weight: 700;
+            color: #4adeb8;
+        }
+
+        /* ===== CONFIDENCE BAR ===== */
+        .progress {
+            height: 10px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.15);
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #4adeb8, #22c55e);
+            width: {{ confidence | default("70%") }};
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #a6a4c8;
+            margin-top: 26px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="bg-text">
+    ML • DATA • ANALYTICS • RETAIL • HORECA • AI
+</div>
+
+<div class="container">
+
+    <div class="badge">ML Powered Prediction</div>
+    <h2>Wholesale Customer Classification</h2>
+    <div class="subtitle">Intelligent segmentation for smarter decisions</div>
+
+    <form action="/predict" method="post">
+
+        <label>Fresh (3 – 112151)</label>
+        <input type="number" name="Fresh" required>
+
+        <label>Milk (55 – 73498)</label>
+        <input type="number" name="Milk" required>
+
+        <label>Grocery (3 – 92780)</label>
+        <input type="number" name="Grocery" required>
+
+        <label>Frozen (25 – 60869)</label>
+        <input type="number" name="Frozen" required>
+
+        <label>Detergents & Paper (3 – 40827)</label>
+        <input type="number" name="Detergents_Paper" required>
+
+        <label>Delicassen (3 – 47943)</label>
+        <input type="number" name="Delicassen" required>
+
+        <button type="submit">Predict Customer Type</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result">
+        <h3>Prediction Result</h3>
+        <p><b>Customer Type:</b> {{ prediction }}</p>
+
+        <p class="confidence">Confidence: {{ confidence }}</p>
+                <p><b>Marketing Recommendation:</b><br>{{ suggestion | safe }}</p>
+
+    </div>
+    {% endif %}
+
+    <div class="footer">
+        Crafted UI • Data-Driven Design
+    </div>
+
+</div>
+
+</body>
+</html>
+
